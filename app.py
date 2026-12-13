@@ -1,6 +1,6 @@
 """
 app.py — DocMind UI
-Editorial dark-navy hero + light document workspace + Claude-style chat
+Editorial dark-navy hero + light document workspace + chat panel
 """
 
 import os

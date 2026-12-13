@@ -13,7 +13,7 @@ CHANGES over previous version:
   - BLIP removed entirely. BLIP was a ~900 MB model that downloaded on first
     run and then ran slowly on CPU — causing 10+ minute hangs (Issue 2).
   - Image captioning now uses Groq's llama-3.2-11b-vision-preview via API.
-    This is the same approach used by Claude, GPT-4o, and Gemini for vision:
+    This is the standard approach for vision captioning:
     send a base64 image to a vision-capable LLM → get a caption back in < 2s.
   - Captioning is done one image at a time with a short timeout (10s) so a
     single bad image never blocks the whole pipeline.
@@ -56,7 +56,7 @@ os.makedirs(CACHE_DIR, exist_ok=True)
 #  • BLIP downloads a ~900 MB model on first run and runs on CPU → 10+ min hang
 #  • Groq vision (llama-3.2-11b-vision-preview) is a remote API call:
 #    send base64 image → receive caption in ~1-2 seconds
-#  • Same pattern used by Claude (claude-3-haiku), GPT-4o-mini, Gemini Flash
+#  • Same pattern used by hosted vision models such as GPT-4o-mini and Gemini Flash
 #    for production RAG pipelines
 #
 #  Graceful degradation: if GROQ_API_KEY is missing or the call fails,
